@@ -29,7 +29,6 @@ var y = 40f /// for phtootoo
         val scaled = Bitmap.createScaledBitmap(safeBitmap,size,size,false)
         canvas.drawBitmap(scaled,(pageWidth - size - 40 ).toFloat(),y,null)
 
-
         //name
     }
     canvas.drawText(resume.personal.name,40f,y+24f,titlePaint)

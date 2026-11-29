@@ -26,7 +26,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.unit.dp
 import com.example.myresumeapp.components.ResumeCard
+import com.example.myresumeapp.data.Experience
+import com.example.myresumeapp.data.PersonalDetails
+import com.example.myresumeapp.data.QualificationSkills
+import com.example.myresumeapp.data.ResumeData
 import com.example.myresumeapp.data.UiState
+import androidx.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,7 +43,8 @@ val createPdf = rememberLauncherForActivityResult(ActivityResultContracts.Create
     onDownloadPdf(uri)
 }
     Scaffold(topBar = {
-        CenterAlignedTopAppBar(title = { Text("MyResume", color = White) }, colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Blue)
+        CenterAlignedTopAppBar(title = { Text("MyResume", color = White) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Blue)
             , navigationIcon = { TextButton(onClick = onEdit){Text("Edit", color = White)} },
             actions = {TextButton(onClick = onDelete) {
                 Text("Delete", color = White)
@@ -57,7 +63,7 @@ Text("Resume Preview", style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(6.dp))
 
             //Resume Card
-            ResumeCard(resume = uiState.resume, modifier = Modifier.weight(1f))
+            ResumeCard(resume = uiState.resume, onNext = {}, onPrev = {}, modifier = Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 androidx.compose.material3.Button(onClick = onSaveDataBase, enabled = !uiState.isSaving, colors = ButtonDefaults.buttonColors(Color.Blue)){
                     Text(if (uiState.isSaving) "Saving..." else "Save to database", color = Color.White)
@@ -74,4 +80,63 @@ Text("Downoad PDF", color = Color.White)
 
         }
     }
+
+
+
+private fun sampleResume() = ResumeData(
+    personal = PersonalDetails(
+        name = "John Doe",
+        email = "john.doe@example.com",
+        phone = "+977 9800000000",
+        phone2 = "+977 9811111111",
+        location = "Kathmandu, Nepal",
+        photoUrl = ""
+    ),
+    qualificationSkills = QualificationSkills(
+        degree = "BSc Computer Science",
+        institution = "Tribhuvan University",
+        startYear = "2018",
+        endYear = "2022",
+        skills = "Kotlin, Jetpack Compose, Android, Git"
+    ),
+    experience = Experience(
+        company = "Tech Solutions Pvt. Ltd.",
+        experienceYears = "2 years",
+        role = "Android Developer",
+        responsibilities = "Built and maintained Android apps using Jetpack Compose and MVVM."
+    )
+)
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewScreenPreview() {
+    MaterialTheme {
+        PreviewScreen(
+            uiState = UiState(resume = sampleResume()),
+            onEdit = {},
+            onDelete = {},
+            onSaveDataBase = {},
+            onDownloadPdf = {}
+        )
+    }
+}
+
+// Shows the "Saving..." button state and an error message
+@Preview(showBackground = true, showSystemUi = true, name = "Saving + message")
+@Composable
+fun PreviewScreenSavingPreview() {
+    MaterialTheme {
+        PreviewScreen(
+            uiState = UiState(
+                resume = sampleResume(),
+                isSaving = true,
+                message = "Failed to save resume"
+            ),
+            onEdit = {},
+            onDelete = {},
+            onSaveDataBase = {},
+            onDownloadPdf = {}
+        )
+    }
+}
 ////dsvsdv
