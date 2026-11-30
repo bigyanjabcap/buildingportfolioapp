@@ -20,6 +20,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,16 +36,18 @@ import com.example.myresumeapp.data.QualificationSkills
 import com.example.myresumeapp.data.ResumeData
 import com.example.myresumeapp.data.UiState
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
+import com.example.myresumeapp.components.ResumeStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun  PreviewScreen(uiState: UiState, onEdit:()-> Unit, onDelete:()-> Unit, onSaveDataBase:()-> Unit, onDownloadPdf:(Uri?)-> Unit) {
-
+fun  PreviewScreen(uiState: UiState, onEdit:()-> Unit, onDelete:()-> Unit, onSaveDataBase:()-> Unit,onDownloadPdf:(Uri?)-> Unit,navController: NavController) {
 
     //this variable lets the user to save the pdf onto the device
 val createPdf = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){ uri->
     onDownloadPdf(uri)
 }
+
     Scaffold(topBar = {
         CenterAlignedTopAppBar(title = { Text("MyResume", color = White) },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Blue)
@@ -61,11 +67,12 @@ val createPdf = rememberLauncherForActivityResult(ActivityResultContracts.Create
         ) {
 Text("Resume Preview", style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(6.dp))
-
             //Resume Card
-            ResumeCard(resume = uiState.resume, onNext = {}, onPrev = {}, modifier = Modifier.weight(1f))
+            var style by rememberSaveable { mutableStateOf(ResumeStyle.MINIMAL) }
+            ResumeCard(resume = uiState.resume, onClick = {}, style = style, modifier = Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                androidx.compose.material3.Button(onClick = onSaveDataBase, enabled = !uiState.isSaving, colors = ButtonDefaults.buttonColors(Color.Blue)){
+                androidx.compose.material3.Button(onClick = onSaveDataBase, enabled = !uiState.isSaving,
+                    colors = ButtonDefaults.buttonColors(Color.Blue)){
                     Text(if (uiState.isSaving) "Saving..." else "Save to database", color = Color.White)
                 }
                 androidx.compose.material3.Button(onClick = {createPdf.launch("Resume_${uiState.resume.personal.name.ifBlank {  "My"}}.pdf")},
@@ -106,14 +113,16 @@ private fun sampleResume() = ResumeData(
         responsibilities = "Built and maintained Android apps using Jetpack Compose and MVVM."
     )
 )
-
+/*
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewScreenPreview() {
     MaterialTheme {
+        val navController: NavController
         PreviewScreen(
             uiState = UiState(resume = sampleResume()),
             onEdit = {},
+            navController = ,
             onDelete = {},
             onSaveDataBase = {},
             onDownloadPdf = {}
@@ -139,4 +148,6 @@ fun PreviewScreenSavingPreview() {
         )
     }
 }
+
+ */
 ////dsvsdv

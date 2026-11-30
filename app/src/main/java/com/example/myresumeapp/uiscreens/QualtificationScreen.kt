@@ -57,7 +57,6 @@ fun QualificationScreen(uiState: UiState,onNext:()->Unit,onPrev:()->Unit,
             }, label = { Text("Degree") },
                 modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)
             )
-
             OutlinedTextField(
                 value = uiState.resume.qualificationSkills.institution,
                 onValueChange = {
@@ -83,7 +82,6 @@ fun QualificationScreen(uiState: UiState,onNext:()->Unit,onPrev:()->Unit,
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp)
             )
-
             OutlinedTextField(
                 value = uiState.resume.qualificationSkills.endYear,
                 onValueChange = { onFieldChange(null, null, null, it, null) },
